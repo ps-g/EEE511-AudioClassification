@@ -1,0 +1,30 @@
+{
+  "dataset_name": "ESC",
+  "data_dir": "C:/Users/xinye/Documents/College/EEE511_Final_Project/Processed_images/",
+  "folds": [4],
+
+  "members": [
+    {"name": "ft41",      "model": "resnet", "ckpt": "C:/Users/xinye/Documents/College/EEE511_Final_Project/Checkpoint/Checkpoint_fold4/last1.pth.tar"},
+    {"name": "ft42",      "model": "resnet", "ckpt": "C:/Users/xinye/Documents/College/EEE511_Final_Project/Checkpoint/Checkpoint_fold4/last2.pth.tar"},
+    {"name": "ft43",      "model": "resnet", "ckpt": "C:/Users/xinye/Documents/College/EEE511_Final_Project/Checkpoint/Checkpoint_fold4/last3.pth.tar"},
+    {"name": "ft44",      "model": "resnet", "ckpt": "C:/Users/xinye/Documents/College/EEE511_Final_Project/Checkpoint/Checkpoint_fold4/last4_1.pth.tar"},
+    {"name": "ft45",      "model": "resnet", "ckpt": "C:/Users/xinye/Documents/College/EEE511_Final_Project/Checkpoint/last4.pth.tar"}
+  ],
+
+  "ensembles": {
+    "ft_deep_ensemble":    ["ft41", "ft42", "ft43", "ft44", "ft45"]
+  },
+
+  "_later_when_multi_seed_runs_exist": {
+    "members": [
+      {"name": "ft_s0", "model": "resnet", "ckpt": "/ckpt/ft/seed0/last{fold}.pth.tar"},
+      {"name": "ft_s1", "model": "resnet", "ckpt": "/ckpt/ft/seed1/last{fold}.pth.tar"},
+      {"name": "ft_s2", "model": "resnet", "ckpt": "/ckpt/ft/seed2/last{fold}.pth.tar"},
+      {"name": "ft_s3", "model": "resnet", "ckpt": "/ckpt/ft/seed3/last{fold}.pth.tar"},
+      {"name": "ft_s4", "model": "resnet", "ckpt": "/ckpt/ft/seed4/last{fold}.pth.tar"}
+    ],
+    "ensembles": {
+      "ft_deep_ensemble": ["ft_s0", "ft_s1", "ft_s2", "ft_s3", "ft_s4"]
+    }
+  }
+}
